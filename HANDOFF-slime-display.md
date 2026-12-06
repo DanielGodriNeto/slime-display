@@ -1,6 +1,6 @@
 # Handoff Slime Display (2026-10-29)
 
-Repo: C:\Users\Mancato\Documents\Github\slime-display. CYD ESP32-3248S035C (480x320 ST7796, GT911, COM5), app Python no PC (pc/), firmware PlatformIO (firmware/).
+Repo: ~\Documents\Github\slime-display. CYD ESP32-3248S035C (480x320 ST7796, GT911, COM5), app Python no PC (pc/), firmware PlatformIO (firmware/).
 Usuário: fala português, iniciante em hardware, usa ditado, se frustra fácil com trabalho desleixado. Respostas curtas, perguntas no fim.
 
 ## Feito nesta sessão (NADA commitado; git mostra 6 arquivos modificados)
