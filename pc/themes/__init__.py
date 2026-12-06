@@ -1,7 +1,7 @@
 """Temas da tela. Cada módulo traz KEY, TITLE, SLOT (foto de fundo, -1 = sem foto) e build() (elementos do layout)."""
-from . import classic, a1, a2, n1, n1b, n3, n4
+from . import classic, a1, a2, n1, n1b, n3, n4, z1, z2, k1, k2, k3, p1, p2, p3, p4
 
-MODULES = (classic, a1, a2, n1, n1b, n3, n4)
+MODULES = (classic, a1, a2, n1, n1b, n3, n4, z1, z2, k1, k2, k3, p1, p2, p3, p4)
 THEMES = {m.KEY: m for m in MODULES}
 
 

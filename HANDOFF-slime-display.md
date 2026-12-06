@@ -22,3 +22,9 @@ Fatos apurados:
 ## Pendente depois
 - Tela no app para escolher foto/fonte/layout e adicionar imagens (o usuário quer editar "tudo"); refazer .exe; atualizar comentário de protocolo no topo do main.cpp (G, U, T com segundos, clock b); scan de segurança do diff + commits Conventional, sem atribuição de IA; perguntar antes de dar push.
 - Temas Z1/Z2, A1/A2, K1-K3, N1/N1b/N3/N4 (docs/temas-jogos-v5.html) ainda não existem no firmware (só paletas).
+
+## 2026-11-02: temas do mockup v5 na placa
+- Slots de foto agora são paleta 256 cores (RGB565) + índices: 0x26000 por slot, 16 slots (`pc/slot_image.py`, com "lift" que clareia os pretos). **Todos os slots precisam ser reenviados** e o firmware regravado (`pio run -t upload`); ainda NÃO feito na placa.
+- Temas novos: Z1, Z2, K1, K2, K3 (fundos em `assets-src/games/bake.py`) e P1-P4 (fotos em `assets-src/themes/p*/bg.png`), slots 6-14 (15 livre). Registro em `pc/themes/__init__.py`.
+- `tools/render_theme.py <pasta> [CHAVE...]` desenha os temas como a placa (simulador do PC) para comparar com o mockup.
+- Diferenças conhecidas: relógio usa Michroma (mockup usa fonte pixel); botão central mostra pausa (estado tocando).

@@ -97,7 +97,7 @@ def clean_config(raw):
             'port': _s(raw.get('port'), 'auto') or 'auto',
             'autostart': bool(raw.get('autostart')),
             'brightness': _brightness(raw.get('brightness')),
-            'photo': raw['photo'] if isinstance(raw.get('photo'), int) and -1 <= raw['photo'] < 8 else -1,
+            'photo': raw['photo'] if isinstance(raw.get('photo'), int) and -1 <= raw['photo'] < 16 else -1,
             'colors': layout.clean_colors(raw.get('colors')),
             'layout': layout.clean_layout(raw.get('layout'))}
 

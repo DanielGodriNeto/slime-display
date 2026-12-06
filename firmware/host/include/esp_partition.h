@@ -1,4 +1,4 @@
-// Mock da partição "photos" (flash): 8 vagas de 0x50000 bytes, carregadas de um .bin pelo harness.
+// Mock da partição "photos" (flash): 16 vagas de 0x26000 bytes, carregadas de um .bin pelo harness.
 #pragma once
 #include <Arduino.h>
 

@@ -55,7 +55,7 @@ def default_layout():
     ]
 
 
-PHOTO_SLOTS = 8
+PHOTO_SLOTS = 16
 PHOTO_ACCENTS = ('#8fe3d0', '#37ffa0', '#ffe600', '#4dffd0')  # destaque de cada foto do template
 
 

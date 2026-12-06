@@ -10,6 +10,6 @@ def build():
             for i, k in enumerate(MEDIA_KINDS)]
     return [element('clock', x=26, y=40, scale=4, main=WHITE, accent=SECONDS, seconds=True),
             element('title', x=26, y=166, w=262, scale=1, main=WHITE),
-            element('artist', x=26, y=190, w=262, main=GREY, font=2),
+            element('artist', x=26, y=190, w=262, main=GREY, accent=GREY, font=2),
             element('progress', x=26, y=209, w=260, h=8, main=TRACK, accent=WHITE),
             element('eq', x=26, y=274, w=260, h=26, scale=2, main=WHITE, accent=WHITE)] + keys

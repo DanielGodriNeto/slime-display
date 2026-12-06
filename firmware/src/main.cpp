@@ -126,11 +126,12 @@ bool dStatic = true, dClock = true, dProg = true, dBtns = true, dVol = true, dAr
 
 void dirtyAll() { dStatic = dClock = dProg = dBtns = dVol = dArtist = dTitle = true; }
 
-// ---- foto de fundo: 8 vagas de 480x320 RGB565 (little-endian) na partição "photos", lidas direto da flash ----
-enum { SLOTS = 8, SLOT_BYTES = 0x50000, PHOTO_BYTES = W * H * 2, CHUNK = 4096 };
+// ---- foto de fundo: 16 vagas na partição "photos", lidas direto da flash ----
+// vaga = paleta de 256 cores RGB565 little-endian (512 bytes) + 480x320 índices de 1 byte, completada até 0x26000
+enum { SLOTS = 16, SLOT_BYTES = 0x26000, PAL_BYTES = 512, PHOTO_BYTES = PAL_BYTES + W * H, CHUNK = 4096 };
 const esp_partition_t* photoPart = nullptr;
 esp_partition_mmap_handle_t phH = 0;
-const uint16_t* ph = nullptr;  // foto mapeada; nullptr = fundo liso (cor do slime)
+const uint8_t* ph = nullptr;  // vaga mapeada; nullptr = fundo liso (cor do slime)
 int photoSlot = -1;
 
 void setPhoto(int n, bool force = false) {
@@ -139,9 +140,16 @@ void setPhoto(int n, bool force = false) {
   photoSlot = n;
   if (n >= 0 && n < SLOTS && photoPart) {
     const void* p;
-    if (esp_partition_mmap(photoPart, (uint32_t)n * SLOT_BYTES, PHOTO_BYTES, ESP_PARTITION_MMAP_DATA, &p, &phH) == ESP_OK) ph = (const uint16_t*)p;
+    if (esp_partition_mmap(photoPart, (uint32_t)n * SLOT_BYTES, PHOTO_BYTES, ESP_PARTITION_MMAP_DATA, &p, &phH) == ESP_OK) ph = (const uint8_t*)p;
     }
   dirtyAll();
+}
+
+// w cores da linha y da vaga, a partir da coluna x (paleta -> RGB565)
+void photoRow(int y, int x, int w, uint16_t* out) {
+  const uint16_t* pal = (const uint16_t*)ph;
+  const uint8_t* idx = ph + PAL_BYTES + y * W + x;
+  for (int i = 0; i < w; i++) out[i] = pal[idx[i]];
 }
 
 // pinta em `g`, no retângulo (gx,gy,w,h), o fundo que está na tela em (sx,sy): a foto ou a cor lisa
@@ -151,10 +159,11 @@ void bg(TFT_eSPI& g, int gx, int gy, int w, int h, int sx, int sy) {
   g.setSwapBytes(true);
   // pushImage não é virtual: num sprite tem de ser chamado pela classe do sprite
   bool spr = &g != &tft;
+  static uint16_t line[W];
   for (int r = 0; r < h; r++) {
-    uint16_t* row = (uint16_t*)(ph + (sy + r) * W + sx);
-    if (spr) static_cast<TFT_eSprite&>(g).pushImage(gx, gy + r, w, 1, row);
-    else g.pushImage(gx, gy + r, w, 1, row);
+    photoRow(sy + r, sx, w, line);
+    if (spr) static_cast<TFT_eSprite&>(g).pushImage(gx, gy + r, w, 1, line);
+    else g.pushImage(gx, gy + r, w, 1, line);
   }
 }
 
@@ -590,7 +599,7 @@ void drawVol() {
 
 void redraw() {
   if (dStatic) {
-    if (ph) { tft.setSwapBytes(true); tft.pushImage(0, 0, W, H, (uint16_t*)ph); } else tft.fillScreen(K[0]);
+    if (ph) bg(tft, 0, 0, W, H, 0, 0); else tft.fillScreen(K[0]);
     drawStaticTexts(); dStatic = false;
   }
   if (dClock) { drawClock(); dClock = false; }
