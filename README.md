@@ -45,6 +45,9 @@ pc\.venv\Scripts\python pc\slime_display.py
 ## Regenerar sprites
 `python tools/gen_assets.py` (da raiz) refaz `firmware/src/sprites.h`, `pc/icons` e `pc/slimes.json` a partir de `tools/sprites_src.js`.
 
+## Fundos dos temas
+Algumas imagens de fundo (temas A, K, P e N3) usam arte de terceiros e não vêm no repositório. `tools/upload_all.py` pula os temas sem imagem. Para usá-los, coloque o seu PNG 480x320 no caminho indicado em `tools/theme_bg.py`.
+
 ## Protocolo serial (921600, linhas com LF)
 PC→placa: `S n` · `N play|pos|dur|titulo|artista` · `V 0-10` · `E <24 dígitos 0-9>` · `T HH:MM` · layout: `L C` (limpa), `K corTexto corDestaque` (RGB565, 0 = do slime) · `L A <tipo> x y w h a b corTexto corDestaque desenho|- [texto]` (um item; desenho = 100 dígitos hex, 20x20 bits), `L D` (aplica). Tipos: s slime, t título, r artista, e equalizador, p progresso, c relógio, v volume, m botão de mídia, a botão de ação, x texto.
 Placa→PC: `HELLO` (boot) · `B prev|play|next|vol` · `B a<n>` (botão de ação de índice n) · `TOUCH x y` (só com `TOUCH_DEBUG`)
