@@ -137,6 +137,6 @@ def k23(third):
 
 
 if __name__ == '__main__':
-    for key, im in (('z1', z1()), ('z2', z2()), ('k1', k1()), ('k2', k23(False)), ('k3', k23(True))):
-        im.convert('RGB').save(os.path.join(OUT, key, 'bg.png'))
+    for key, make in (('z1', z1), ('z2', z2)):  # K themes need logos that are not distributed
+        make().convert('RGB').save(os.path.join(OUT, key, 'bg.png'))
         print('ok', key)
