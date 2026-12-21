@@ -10,5 +10,5 @@ from theme_bg import BG, path  # noqa: E402
 
 port = sys.argv[1] if len(sys.argv) > 1 else 'COM5'
 for m in themes.MODULES:
-    if m.KEY in BG:
+    if m.KEY in BG and os.path.exists(path(m.KEY)):
         upload(m.SLOT, path(m.KEY), port, BG[m.KEY][1])
