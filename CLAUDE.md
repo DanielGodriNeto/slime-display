@@ -9,6 +9,6 @@ Como rodar:
 - App: `python -m venv pc\.venv`, depois `pc\.venv\Scripts\pip install -r pc\requirements.txt` e `pc\.venv\Scripts\python pc\slime_display.py`
 - Exe: `tools\build_exe.bat`
 
-Pastas principais: `firmware/`, `pc/`, `tools/`, `assets-src/`, `docs/`. Estado: HANDOFF-slime-display.md.
+Pastas principais: `firmware/`, `pc/`, `tools/`, `assets-src/`, `docs/`.
 
-Mapa do sistema: mapa-sistema/projetos/slime-display.md (repo privado).
+
